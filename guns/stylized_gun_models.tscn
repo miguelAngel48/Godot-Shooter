@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbm86f7igpr7l"]
+
+[ext_resource type="PackedScene" uid="uid://c028g8gb2jw4h" path="res://guns/Free Stylized Guns 3D Models-20260113T160156Z-1-001/Free Stylized Guns 3D Models/Stylized Gun Models.fbx" id="1_5atdg"]
+
+[node name="Stylized Gun Models" instance=ExtResource("1_5atdg")]

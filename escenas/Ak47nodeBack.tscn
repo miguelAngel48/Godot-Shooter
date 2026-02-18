@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf7w7j1qsme03"]
+
+[ext_resource type="Script" uid="uid://8eufuqkoco1b" path="res://escenas/weapon_stats.gd" id="1_2dprm"]
+[ext_resource type="PackedScene" uid="uid://bxhh8nx5rrn3y" path="res://escenas/AK47B.tscn" id="1_nsypb"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_2dprm")
+damage = 35
+
+[node name="AK - 47 Body" parent="." instance=ExtResource("1_nsypb")]
+script = null
