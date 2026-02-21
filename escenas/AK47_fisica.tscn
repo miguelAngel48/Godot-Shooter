@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bd0nwb0v11v8g"]
+
+[ext_resource type="Script" uid="uid://denl5xbu6uu4p" path="res://escenas/ak_47_fisica.gd" id="1_u5gge"]
+[ext_resource type="PackedScene" uid="uid://bxhh8nx5rrn3y" path="res://escenas/AK47B.tscn" id="1_yp4tf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u5gge"]
+size = Vector3(1.7141724, 0.5093994, 0.11230469)
+
+[node name="RigidBody3D" type="RigidBody3D"]
+collision_layer = 17
+collision_mask = 17
+script = ExtResource("1_u5gge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35708618, 0.19610596, -0.44384766)
+shape = SubResource("BoxShape3D_u5gge")
+
+[node name="AK47" parent="CollisionShape3D" instance=ExtResource("1_yp4tf")]

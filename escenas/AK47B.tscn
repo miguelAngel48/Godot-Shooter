@@ -1,8 +1,7 @@
-[gd_scene load_steps=15 format=4 uid="uid://bxhh8nx5rrn3y"]
+[gd_scene load_steps=14 format=4 uid="uid://bxhh8nx5rrn3y"]
 
 [ext_resource type="Texture2D" uid="uid://dxvcbhduir8pe" path="res://guns/Free Stylized Guns 3D Models-20260113T160156Z-1-001/Free Stylized Guns 3D Models/Textures/PBR MetalicRoughness/4096/Stylized Gun Models Staggered (For Texturing)_Stylized Gun Models_BaseColor.png" id="1_dnt3f"]
 [ext_resource type="Texture2D" uid="uid://begtjdow3ivjs" path="res://guns/Free Stylized Guns 3D Models-20260113T160156Z-1-001/Free Stylized Guns 3D Models/Textures/PBR MetalicRoughness/4096/Stylized Gun Models Staggered (For Texturing)_Stylized Gun Models_Normal.png" id="2_omwqi"]
-[ext_resource type="Script" uid="uid://8eufuqkoco1b" path="res://escenas/weapon_stats.gd" id="3_omwqi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t75ld"]
 resource_name = "Stulized Gun Models"
@@ -187,9 +186,6 @@ shadow_mesh = SubResource("ArrayMesh_stagy")
 transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, 0, 0, 0)
 mesh = SubResource("ArrayMesh_6cu7a")
 skeleton = NodePath("")
-script = ExtResource("3_omwqi")
-weapon_name = "Ak47"
-damage = 35
 
 [node name="AK - 47 Barrel " type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0050445558, 0, 0.0012239177)

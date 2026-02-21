@@ -1,11 +1,13 @@
-[gd_scene load_steps=16 format=3 uid="uid://dp7l74kkrsx1r"]
+[gd_scene load_steps=17 format=3 uid="uid://dp7l74kkrsx1r"]
 
 [ext_resource type="Texture2D" uid="uid://itpy0gkjwvgh" path="res://addons/clean_asphalt_diff_2k.jpg" id="1_jumxm"]
 [ext_resource type="Script" uid="uid://dvji2w1f8drmn" path="res://addons/proto_controller-20260113T144838Z-1-001/proto_controller/proto_controller.gd" id="3_a8p2b"]
 [ext_resource type="PackedScene" uid="uid://3fq4aog25qgr" path="res://escenas/miniGun.tscn" id="3_jumxm"]
 [ext_resource type="Script" uid="uid://bjokygdeah2pa" path="res://escenas/enemy_spawner_2.gd" id="4_26pgj"]
+[ext_resource type="PackedScene" uid="uid://d2rgtkmxs661q" path="res://escenas/miniGun_fisica.tscn" id="4_68mvh"]
 [ext_resource type="PackedScene" uid="uid://cf7w7j1qsme03" path="res://escenas/Ak47nodeBack.tscn" id="4_a8p2b"]
 [ext_resource type="PackedScene" uid="uid://b08iadxeq0ydx" path="res://escenas/enemy.tscn" id="5_dkga6"]
+[ext_resource type="PackedScene" uid="uid://bd0nwb0v11v8g" path="res://escenas/AK47_fisica.tscn" id="5_o8odp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqdig"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -38,9 +40,6 @@ height = 1.8
 radius = 0.4
 height = 1.8
 
-[sub_resource type="Resource" id="Resource_a8p2b"]
-metadata/__load_path__ = "res://escenas/fisic_MiniGun.tscn"
-
 [node name="Node3D" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -58,34 +57,294 @@ use_collision = true
 size = Vector3(5.9370117, 0.5, 2.7435303)
 material = SubResource("StandardMaterial3D_26pgj")
 
-[node name="escalera" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, 25.249592, 1.5523624, 19.023394)
+[node name="suelo2" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, 0.6596305, 0.2696886, 91.77656)
 use_collision = true
-size = Vector3(1.0788076, 8.675, 0.11204296)
+size = Vector3(5.9370117, 0.5, 2.7435303)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 11.929102, 39.55914)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 2.7774415, 0.11204296)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="escalera2" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(0.3786226, 0, 20.052767, 0, 0.13889316, 0, -10.266872, 0, 0.73950756, 25.193787, 2.1955125, 21.251991)
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 12.459427, 40.770226)
 use_collision = true
-size = Vector3(0.32396215, 12.0958, 0.5539375)
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="escalera3" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(0.3786226, 0, 20.052767, 0, 0.13889316, 0, -10.266872, 0, 0.73950756, 25.193787, 2.8291633, 23.271484)
+transform = Transform3D(10.273852, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 13.138616, 42.403793)
 use_collision = true
-size = Vector3(0.32396215, 12.0958, 0.5539375)
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="escalera4" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, 25.249592, 3.605684, 25.698814)
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 13.784874, 43.974586)
 use_collision = true
-size = Vector3(1.0788076, 13.547461, 0.18309668)
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="escalera5" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(0.3786226, 0, 20.052767, 0, 0.13889316, 0, -10.266872, 0, 0.73950756, 25.193787, 4.5872097, 27.847775)
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 14.421249, 45.663124)
 use_collision = true
-size = Vector3(0.32396215, 12.0958, 0.5539375)
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera6" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273851, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 15.043583, 47.44935)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera7" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273852, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 15.740049, 48.93332)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera8" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273852, 0, 0, 0, 0.13889316, 0, 0, 0, 20.066397, -13.917126, 16.489082, 50.465363)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="rampaInvisible" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(0.3213078, -0.00029371155, 20.056538, -3.9293578, 0.12831874, 0.2793591, -9.487307, -0.053155717, 0.56355476, -13.99337, 14.104739, 44.177986)
+use_collision = true
+size = Vector3(1.3245417, 0.9031433, 0.5539375)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera9" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.222509, 0, 20.061691, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, -7.123167, 17.653585, 57.014565)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 2.7774415, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera17" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.06993085, 0, 20.065933, 0, 0.13889314, 0, -10.273612, 0, -0.1365855, -13.807951, 16.428902, 56.97896)
+use_collision = true
+size = Vector3(1.1973143, 7.399585, 0.5555332)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera26" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.06993085, 0, 20.065933, 0, 0.13889314, 0, -10.273612, 0, -0.1365855, 16.620508, 21.936193, 57.301735)
+use_collision = true
+size = Vector3(1.1287593, 7.399585, 1.171354)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera27" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 27.944004, 22.558401, 48.539803)
+use_collision = true
+size = Vector3(0.15471166, 7.399585, 0.072859645)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera28" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 30.714983, 22.558401, 48.539803)
+use_collision = true
+size = Vector3(0.15471166, 7.399585, 0.072859645)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera29" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 33.61956, 23.45052, 49.77146)
+use_collision = true
+size = Vector3(0.15471166, 7.399585, 0.072859645)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera34" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 37.240047, 23.45052, 63.779514)
+use_collision = true
+size = Vector3(0.15471166, 7.399585, 0.072859645)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera35" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 37.250042, 23.45052, 67.73324)
+use_collision = true
+size = Vector3(0.15471166, 7.399585, 0.040336072)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera36" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 31.477776, 21.128574, 70.79797)
+use_collision = true
+size = Vector3(0.15471166, 7.399585, 0.040336072)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera30" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-10.26903, 0, -0.61454785, 0, 0.13889313, 0, 0.3146441, 0, -20.056982, 37.66191, 23.45052, 49.48465)
+use_collision = true
+size = Vector3(0.32930896, 7.399585, 0.01201576)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera31" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.21659362, 0, 20.061934, 0, 0.13889311, 0, -10.2715645, 0, -0.42304027, 39.042156, 24.468075, 51.337482)
+use_collision = true
+size = Vector3(0.32930896, 7.399585, 0.006496161)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera32" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-3.4019158, 0, 18.934393, 0, 0.13889311, 0, -9.694273, 0, -6.6444616, 39.92085, 24.99615, 55.167187)
+use_collision = true
+size = Vector3(0.32930896, 7.399585, 0.006496161)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera33" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(5.3046355, 0, 17.184725, 0, 0.13889311, 0, -8.798456, 0, 10.360763, 39.92085, 24.99615, 59.3841)
+use_collision = true
+size = Vector3(0.32930896, 7.399585, 0.006496161)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera10" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.222509, 0, 20.061691, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, -5.912365, 18.18391, 56.988335)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera11" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.22250885, 0, 20.06169, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, -4.2791786, 18.8631, 56.952957)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera12" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.222509, 0, 20.061691, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, -2.7087536, 19.509357, 56.918938)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera13" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.222509, 0, 20.061691, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, -1.0206132, 20.145733, 56.882366)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera14" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.222509, 0, 20.061691, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, 0.76519156, 20.768066, 56.843685)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera15" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.22250885, 0, 20.06169, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, 2.248816, 21.464533, 56.811543)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera16" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.22250885, 0, 20.06169, 0, 0.13889316, 0, -10.271442, 0, -0.43459386, 3.780499, 22.213566, 56.778362)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="rampaInvisible2" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-9.49204, -0.05313689, 0.1290423, -3.9293575, 0.12831874, 0.27935913, -0.115758225, 0.0014448724, -20.06404, -2.6876087, 20.041117, 56.988518)
+visible = false
+use_collision = true
+size = Vector3(1.2858021, 0.9031433, 0.5539375)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera18" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948723, 24.513575, 1.1366639, 16.713854)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 2.7774415, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera19" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948723, 24.644539, 1.6669888, 17.917837)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera20" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948725, 24.82119, 2.3461785, 19.541828)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera21" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948723, 24.99105, 2.992436, 21.10341)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera22" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948723, 25.173649, 3.6288114, 22.782045)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera23" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948723, 25.366802, 4.251145, 24.557793)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera24" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948725, 25.527279, 4.9476113, 26.033066)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="escalera25" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.213605, 0, 2.1699424, 0, 0.13889314, 0, -1.1109949, 0, 19.948725, 25.692951, 5.6966443, 27.556122)
+use_collision = true
+collision_layer = 0
+collision_mask = 0
+size = Vector3(1.0788076, 4.9393797, 0.11204296)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="rampaInvisible3" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.70651597, -0.0060401387, 19.999866, -3.9293578, 0.12831874, 0.27935913, -9.466416, -0.05281225, -1.6086261, 24.923563, 3.5241952, 21.1305)
+visible = false
+use_collision = true
+size = Vector3(1.2858021, 0.9031433, 0.5539375)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="pasillo" type="CSGBox3D" parent="WALLS"]
@@ -149,15 +408,23 @@ size = Vector3(3.2528656, 12.0958, 0.9130666)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="pared" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(-4.4908435e-07, 0.13889317, -8.7713005e-07, 0, -6.0712133e-09, -20.066397, -10.273852, -6.0712133e-09, 3.8340574e-14, -20.44198, 16.042755, 48.449074)
+transform = Transform3D(-4.4908435e-07, 0.13889317, -8.7713005e-07, 0, -6.0712133e-09, -20.066397, -10.273852, -6.0712133e-09, 3.8340574e-14, -20.44198, 14.700607, 48.449074)
 use_collision = true
 size = Vector3(3.245053, 12.0958, 0.5893458)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="pared2" type="CSGBox3D" parent="WALLS"]
-transform = Transform3D(-4.4908435e-07, 0.13889317, -8.7713005e-07, 0, -6.0712133e-09, -20.066397, -10.273852, -6.0712133e-09, 3.8340574e-14, -0.53992605, 16.042755, 48.416466)
+transform = Transform3D(-4.4908435e-07, 0.13889317, -8.7713005e-07, 0, -6.0712133e-09, -20.066397, -10.273852, -6.0712133e-09, 3.8340574e-14, -0.53992605, 14.700607, 48.416466)
 use_collision = true
 size = Vector3(3.2387054, 12.0958, 0.5893458)
+material = SubResource("StandardMaterial3D_26pgj")
+
+[node name="pared11" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(10.273852, 0, 0, 0, -6.0712133e-09, -20.066397, 0, 0.13889317, -8.7713005e-07, 0.16579056, 18.7399, 64.25645)
+use_collision = true
+collision_layer = 128
+collision_mask = 128
+size = Vector3(5.941311, 12.0958, 0.99193853)
 material = SubResource("StandardMaterial3D_26pgj")
 
 [node name="pared4" type="CSGBox3D" parent="WALLS"]
@@ -181,9 +448,29 @@ use_collision = true
 size = Vector3(28.443, 24.147, 1.026)
 material = SubResource("StandardMaterial3D_dkga6")
 
+[node name="pared7" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-1.0229824e-07, 0, 0.5389222, 0, 2.5182047, 0, -2.3403108, 0, -2.3557037e-08, 31.492863, 5.658617, 91.58268)
+use_collision = true
+size = Vector3(23.343388, 4.29834, 1)
+
+[node name="pared8" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(2.3403108, 0, 0, 0, 2.5182047, 0, 0, 0, 0.5389222, 0.6694441, 5.5428395, 119.11982)
+use_collision = true
+size = Vector3(26.237455, 4.3745117, 1)
+
+[node name="pared9" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(-0.0017973349, 0, 0.538922, 0, 2.518205, 0, -2.34031, 0, -0.0004138868, -30.089214, 5.5055075, 91.96638)
+use_collision = true
+size = Vector3(23.502396, 4.3745117, 1)
+
+[node name="pared10" type="CSGBox3D" parent="WALLS"]
+transform = Transform3D(2.167, 0, 0, 0, 0.45480374, 0, 0, 0, 0.82145804, 0.4091995, 5.500731, 64.03769)
+use_collision = true
+size = Vector3(28.443, 24.147, 1.026)
+material = SubResource("StandardMaterial3D_dkga6")
+
 [node name="ProtoController" type="CharacterBody3D" parent="." node_paths=PackedStringArray("health_label", "damage_overlay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.907743, 5.0241613)
-collision_layer = 5
 script = ExtResource("3_a8p2b")
 health_label = NodePath("../CanvasLayer/Control2/Label")
 damage_overlay = NodePath("../CanvasLayer/Control2/damageOverlay")
@@ -210,12 +497,18 @@ debug_shape_custom_color = Color(0.84263474, 3.5616756e-06, 4.813075e-07, 1)
 
 [node name="hand" type="Node3D" parent="ProtoController/Head/Camera3D"]
 
-[node name="miniGon" parent="ProtoController/Head/Camera3D/hand" instance=ExtResource("3_jumxm")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.3, -0.3, -0.5)
-drop_scene = SubResource("Resource_a8p2b")
+[node name="MiniGun" parent="ProtoController/Head/Camera3D/hand" instance=ExtResource("3_jumxm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.37, -0.3, -0.5)
+drop_scene = ExtResource("4_68mvh")
 
-[node name="Node3D" parent="ProtoController/Head/Camera3D/hand" instance=ExtResource("4_a8p2b")]
+[node name="AK47" parent="ProtoController/Head/Camera3D/hand" instance=ExtResource("4_a8p2b")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.3, -0.3, -0.5)
+weapon_name = "AK47"
+drop_scene = ExtResource("5_o8odp")
+
+[node name="RayCastCacher" type="RayCast3D" parent="ProtoController/Head/Camera3D"]
+transform = Transform3D(1.605, 0, 0, 0, -7.015678e-08, -1.605, 0, 1.605, -7.015678e-08, 0, 0, 0)
+collision_mask = 16
 
 [node name="EnemySpawner" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5328854, -3.55)
@@ -230,6 +523,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.445069, -0.48636556, -0.63
 
 [node name="Marker3D2" type="Marker3D" parent="EnemySpawner"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.388824, -0.5081965, 2.4650073)
+
+[node name="EnemySpawner3" type="Node3D" parent="."]
+transform = Transform3D(3.51, 0, 0, 0, 3.51, 0, 0, 0, 3.51, -21.286438, 2.1823707, 81.257996)
+script = ExtResource("4_26pgj")
+enemy = ExtResource("5_dkga6")
+
+[node name="Marker3D" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.155, -0.48636556, -0.6331966)
+
+[node name="Marker3D4" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 1.1550002, -0.48636556, 1.0399952)
+
+[node name="Marker3D3" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.445069, -0.48636556, -0.6331966)
+
+[node name="Marker3D5" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 11.44507, -0.48636556, 0.9897499)
+
+[node name="Marker3D2" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 12.602371, -0.5081965, 2.4650059)
+
+[node name="Marker3D6" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 6.719993, -0.5081965, 2.465004)
+
+[node name="Marker3D7" type="Marker3D" parent="EnemySpawner3"]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 4.6585617, -0.5081965, 0.33574486)
 
 [node name="EnemySpawner2" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.034111, 1.5328854, -1.7994554)
@@ -290,3 +609,26 @@ offset_bottom = 618.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.6591603, 0.0576491, 0.11886213, 1)
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer/Control2"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 458.0
+offset_top = 474.0
+offset_right = 642.0
+offset_bottom = 497.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Presiona T para recoger"
+
+[node name="GameOverScreen" type="ColorRect" parent="CanvasLayer/Control2"]
+visible = false
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 662.0
+color = Color(0, 0, 0, 1)

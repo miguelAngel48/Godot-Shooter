@@ -15,7 +15,7 @@ extends CharacterBody3D
 @export var can_sprint : bool = false
 ## Can we press to enter freefly mode (noclip)?
 @export var can_freefly : bool = false
-
+@export var game_over_screen : Control = $"../CanvasLayer/Control2/GameOverScreen"
 @export_group("Speeds")
 ## Look around rotation speed.
 @export var look_speed : float = 0.002
@@ -60,7 +60,9 @@ var freeflying : bool = false
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
-@onready var hand: Node3D = $Head/Camera3D/hand
+@onready var hand : Node3D = find_child("hand", true, false)
+@onready var cach_weapons =$Head/Camera3D/RayCastCacher
+@onready var interact_label: Label = $"../CanvasLayer/Control2/InteractLabel"
 var current_weapon_index: int = 0
 func _ready() -> void:
 	current_health = max_health
@@ -102,7 +104,8 @@ func _input(event: InputEvent) -> void:
 			capture_mouse()
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			shoot() 
-
+	if event.is_action_pressed("interact"):
+		check_pickup()
 	
 	# Movimiento del ratón
 	elif event is InputEventMouseMotion and mouse_captured:
@@ -123,6 +126,7 @@ func _input(event: InputEvent) -> void:
 			switch_weapon(2) 
 	if Input.is_action_just_pressed(input_drop):
 		drop_weapon()
+		
 func _physics_process(delta: float) -> void:
 	# If freeflying, handle freefly and nothing else
 	if can_freefly and freeflying:
@@ -130,7 +134,6 @@ func _physics_process(delta: float) -> void:
 		var motion := (head.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		motion *= freefly_speed * delta
 		move_and_collide(motion)
-		return
 	
 	# Apply gravity to velocity
 	if has_gravity:
@@ -164,8 +167,66 @@ func _physics_process(delta: float) -> void:
 	
 	# Use velocity to actually move
 	move_and_slide()
+	if cach_weapons.is_colliding():
+		var obj = cach_weapons.get_collider()
+		
+		
+		if is_instance_valid(obj): 
+			if obj.has_method("get_weapon_scene"):
+				
+				var w_name = obj.get("weapon_name")
+				if w_name == null: w_name = "Arma"
+				
+				interact_label.text = "Presiona T para recoger " + str(w_name)
+				interact_label.visible = true
+			else:
+				interact_label.visible = false
+		else:
+			interact_label.visible = false
+	else:
+		if interact_label != null:
+			interact_label.visible = false
 
+	
+func check_pickup():
+	if cach_weapons.is_colliding():
+		var obj = cach_weapons.get_collider()
+		if obj.has_method("get_weapon_scene"):
+			var scene = obj.get_weapon_scene()
+			pick_up_weapon(scene)
+			obj.queue_free()
+			
+func pick_up_weapon(weapon_scene: PackedScene) -> void:
+	if hand == null or weapon_scene == null: return
+	var temp_weapon = weapon_scene.instantiate()
+	var weapon_name = temp_weapon.name
+	var existing_weapon = hand.find_child(weapon_name, true, false)
+	if existing_weapon:
+		existing_weapon.is_unlocked = true
+		existing_weapon.visible = true
+		temp_weapon.queue_free()
+		current_weapon_index = existing_weapon.get_index()
+	else:
+			hand.add_child(temp_weapon)
+			temp_weapon.position = Vector3(0.3, -0.3, -0.5)
+			temp_weapon.rotation_degrees = Vector3(0, 90, 0)
+			if "is_unlocked" in temp_weapon:
+				temp_weapon.is_unlocked = true
+				current_weapon_index = temp_weapon.get_index()
+	switch_weapon(current_weapon_index)
+		
+			
+		
+		
+		
+		
+			
+		
+		
 
+	
+	
+	
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
@@ -214,15 +275,44 @@ func take_damage(amount: int) -> void:
 	print("¡El jugador recibió ", amount, " de daño! Vida restante: ", current_health)
 	
 	if current_health <= 0:
-		print("El jugador ha muerto.")
+		die()
 		
+func die():
+	print("El jugador ha muerto.")
+	can_move = false 
+	release_mouse() 
+	
+	if game_over_screen != null:
+		game_over_screen.visible = true
+	
+	
+	await get_tree().create_timer(3.0).timeout
+	
+	
+	get_tree().reload_current_scene()
+
 func switch_weapon(index: int) -> void:
-	if index >= hand.get_child_count():
+	if index >= hand.get_child_count(): return
+	var weapon_to_check = hand.get_child(index)
+	
+	if weapon_to_check.get("is_unlocked") == false:
+		print("No tienes esta arma en tu inventario.")
 		return
 	current_weapon_index = index
 	for i in range(hand.get_child_count()):
-		var weapon = hand.get_child(i)
-		weapon.visible = (i == current_weapon_index)
+		var w = hand.get_child(i)
+		if i == index:
+			w.visible = true
+		else:
+			w.visible = false
+		
+
+func auto_switch_to_next_available():
+	for i in range(hand.get_child_count()):
+		if hand.get_child(i).is_unlocked:
+			switch_weapon(i)
+			return
+	
 
 ## Checks if some Input Actions haven't been created.
 ## Disables functionality accordingly.
@@ -250,33 +340,25 @@ func check_input_mappings():
 		can_freefly = false
 
 func drop_weapon() -> void:
-	
-	if hand.get_child_count() == 0:
-		return
-		
+	if hand.get_child_count() == 0: return
 	var current_weapon = hand.get_child(current_weapon_index)
-	
-	
 	var drop_scene_pack = current_weapon.get("drop_scene")
-	
 	if drop_scene_pack != null:
-		
 		var dropped_item = drop_scene_pack.instantiate()
-		
-	
 		get_tree().root.add_child(dropped_item)
-		
-	
-		dropped_item.global_position = head.global_position * 1.0
-		
-		
+		dropped_item.global_position = head.global_position - head.global_basis.z * 1.5
 		if dropped_item is RigidBody3D:
 			dropped_item.apply_impulse(-head.global_basis.z * 5.0)
-	else:
-		print("Falta asignar la Drop Scene en el Inspector de este arma.")
-
-	current_weapon.queue_free()
+		current_weapon.queue_free()
+		await get_tree().process_frame
+		if hand.get_child_count() > 0:
+				current_weapon_index = clampi(current_weapon_index - 1, 0, hand.get_child_count() - 1)
+				var next_weapon = hand.get_child(current_weapon_index)
+				next_weapon.is_unlocked = true
+				switch_weapon(current_weapon_index)
+		else:
+			current_weapon_index = 0
+			
+		
 	
-	await get_tree().process_frame
-	if hand.get_child_count() > 0:
-		switch_weapon(0)
+		
